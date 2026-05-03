@@ -32,25 +32,20 @@ Metrics are written as **JSONL** (one JSON object per line) so you can analyze t
 
 ## Installation
 
-### Via npm
+Place `src/index.ts` (or the built `dist/server.js`) in your project's `.opencode/plugins/` directory. OpenCode auto-discovers local plugins in that path.
 
 ```bash
-bun add opencode-performance-metrics
-# or
-npm install opencode-performance-metrics
+mkdir -p .opencode/plugins
+cp path/to/opencode-performance/src/index.ts .opencode/plugins/performance-metrics.ts
 ```
 
-Then add it to your `opencode.jsonc`:
+Or symlink it for development:
 
-```jsonc
-{
-  "plugin": ["opencode-performance-metrics"]
-}
+```bash
+ln -s /path/to/opencode-performance/src/index.ts .opencode/plugins/performance-metrics.ts
 ```
 
-### Via local file
-
-Copy `dist/server.js` to `.opencode/plugins/performance-metrics.ts` in your project. OpenCode auto-discovers plugins in that directory.
+No config changes needed — the plugin is picked up automatically on next launch.
 
 ## Data Location
 
