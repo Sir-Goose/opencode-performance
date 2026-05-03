@@ -1,0 +1,35 @@
+{
+  "name": "opencode-performance-metrics",
+  "version": "1.0.0",
+  "description": "OpenCode server plugin that tracks model performance metrics (tokens/s, TTFT, usage)",
+  "type": "module",
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "exports": {
+    "./server": {
+      "import": "./dist/server.js",
+      "types": "./dist/server.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "bun run build:js && bun run build:types",
+    "build:js": "bun build src/index.ts --outdir dist --target=bun --sourcemap --entry-naming=[dir]/server.js --external @opencode-ai/plugin",
+    "build:types": "cp src/index.d.ts dist/server.d.ts",
+    "test": "bun test"
+  },
+  "keywords": ["opencode", "opencode-plugin", "performance", "metrics"],
+  "license": "MIT",
+  "engines": {
+    "opencode": ">=1.14.0"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": "*"
+  },
+  "peerDependenciesMeta": {
+    "@opencode-ai/plugin": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.0.0"
+  }
+}
